@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Noël, le compte à rebours</title>
+<meta name="claude:search" content="Site de Noël en français : compte à rebours jusqu’au 25 décembre, calendrier de l’Avent interactif de 24 cases avec une idée par jour, menu de réveillon et traditions. Fond vert sapin, rouge canneberge et or, neige qui tombe. Ressemble à un calendrier de l’Avent en ligne.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --pine:#12372a;--pine-deep:#0a2218;--berry:#a3202b;--gold:#e8b64c;
+  --bg:#f5f7f4;--card:#ffffff;--ink:#16241d;--muted:#4b5d53;--line:#d5ddd7;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1b15;--card:#152a21;--ink:#eef2ee;--muted:#a9b9af;--line:#2a4337}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b15;--card:#152a21;--ink:#eef2ee;--muted:#a9b9af;--line:#2a4337}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1b4f3b 0%,var(--pine) 45%,var(--pine-deep) 100%);color:#f4f1e8;text-align:center;padding:72px 20px 88px;overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(3rem,10vw,6.4rem);letter-spacing:.01em}
+.hero p.lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3vw,1.6rem);color:#d9e4dc;margin:14px 0 36px}
+.count{display:flex;justify-content:center;gap:clamp(8px,3vw,22px)}
+.count div{min-width:64px;padding:14px 10px 10px;border:2px solid var(--gold);border-radius:14px;background:rgba(10,34,24,.55)}
+.count b{display:block;font-family:var(--serif);font-size:clamp(2rem,7vw,3.4rem);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:.85rem;color:#cfdcd3}
+.msg{min-height:1.6em;margin-top:22px;color:#e9efe9}
+.wrap{max-width:980px;margin:0 auto;padding:64px 20px}
+.wrap>h2{font-size:clamp(2rem,5vw,3rem);color:var(--pine)}
+.wrap>p.sub{color:var(--muted);max-width:60ch;margin:10px 0 28px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wrap>h2{color:var(--gold)}}
+:root[data-theme="dark"] .wrap>h2{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.door{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;perspective:700px;font:inherit}
+.door .face,.door .back{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .6s}
+.door .face{background:var(--berry);color:#fff;font-family:var(--serif);font-size:2.2rem;font-weight:700;border:2px solid var(--gold);transform-origin:left center}
+.door:nth-child(3n+2) .face{background:var(--pine);color:var(--gold)}
+.door .back{background:var(--card);border:1px solid var(--line);font-size:2.4rem;transform:rotateY(180deg)}
+.door.open .face{transform:rotateY(-160deg)}
+.door.open .back{transform:rotateY(0)}
+.door.locked .face{filter:saturate(.35) brightness(.85)}
+.door:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.door.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.reveal{margin-top:22px;padding:22px 24px;background:var(--card);border-left:6px solid var(--berry);border-radius:6px;min-height:92px}
+.reveal h3{font-size:1.7rem;margin-bottom:6px}
+.reveal p{margin:0;color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.menu section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.menu h3{font-size:1.6rem;color:var(--berry);margin-bottom:8px}
+.menu p{margin:0;color:var(--muted)}
+.trad{background:var(--pine);color:#eef2ee}
+.trad .wrap>h2{color:var(--gold)}
+.trad dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.trad dt{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--gold)}
+.trad dd{margin:4px 0 0;color:#cfdcd3}
+footer{text-align:center;padding:36px 20px 48px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.25rem}
+@media (prefers-reduced-motion:reduce){.door .face,.door .back{transition:none}.door.shake{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1>Joyeux Noël</h1>
+    <p class="lead">Plus que quelques nuits avant le 25 décembre.</p>
+    <div class="count" role="timer" aria-live="off">
+      <div><b id="d">–</b><span>jours</span></div>
+      <div><b id="h">–</b><span>heures</span></div>
+      <div><b id="m">–</b><span>minutes</span></div>
+      <div><b id="s">–</b><span>secondes</span></div>
+    </div>
+    <p class="msg" id="msg"></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="avent">
+    <h2>Le calendrier de l’Avent</h2>
+    <p class="sub">Ouvrez la case du jour pour découvrir une idée à partager. Les cases à venir restent fermées, un peu de patience.</p>
+    <div class="grid" id="grid"></div>
+    <div class="reveal" id="reveal" aria-live="polite"><h3>Choisissez une case</h3><p>L’idée du jour s’affichera ici.</p></div>
+  </div>
+
+  <div class="wrap" id="menu">
+    <h2>Le menu du réveillon</h2>
+    <p class="sub">Un repas simple à préparer, qui laisse le temps de profiter de la soirée.</p>
+    <div class="menu">
+      <section><h3>Pour commencer</h3><p>Velouté de potimarron à la châtaigne, ou toasts de saumon fumé et crème citronnée.</p></section>
+      <section><h3>Le plat</h3><p>Chapon rôti aux herbes, gratin de pommes de terre et haricots verts au beurre.</p></section>
+      <section><h3>Le fromage</h3><p>Un plateau court mais généreux : un comté vieux, un brie et un bleu, avec des noix.</p></section>
+      <section><h3>Le dessert</h3><p>Bûche glacée vanille-praliné, ou clémentines et papillotes au chocolat.</p></section>
+    </div>
+  </div>
+
+  <div class="trad">
+    <div class="wrap" id="traditions">
+      <h2>Quelques traditions</h2>
+      <dl>
+        <div><dt>Le sapin</dt><dd>Venu d’Alsace et de Rhénanie, il s’est répandu en France au XIXe siècle. On le décore souvent le premier dimanche de l’Avent.</dd></div>
+        <div><dt>Les treize desserts</dt><dd>En Provence, on les sert après la messe de minuit : fruits secs, nougats, pompe à l’huile et fruits frais.</dd></div>
+        <div><dt>Les santons</dt><dd>Ces petits personnages d’argile peuplent la crèche provençale : le boulanger, le rémouleur, la lavandière.</dd></div>
+        <div><dt>Le vin chaud</dt><dd>Vin rouge, cannelle, clou de girofle et zeste d’orange, servi bien chaud sur les marchés de Noël.</dd></div>
+      </dl>
+    </div>
+  </div>
+</main>
+
+<footer>Que cette fin d’année soit douce et lumineuse.</footer>
+
+<script>
+(function(){
+  var ideas=[
+    ["Allumez la première bougie","Installez une bougie sur la table et laissez-la brûler le temps d’un goûter."],
+    ["Écrivez une carte","Prenez dix minutes pour écrire un mot à quelqu’un que vous n’avez pas vu depuis longtemps."],
+    ["Chocolat chaud maison","Chauffez du lait, fondez du chocolat noir, ajoutez une pincée de cannelle."],
+    ["Décorez le sapin","Mettez de la musique et décorez-le en famille, boule après boule."],
+    ["Biscuits de Noël","Étoiles, sapins, bonshommes : la pâte sablée se prépare en dix minutes."],
+    ["Une balade au crépuscule","Sortez voir les illuminations de votre quartier, bien emmitouflé."],
+    ["Un film de saison","Plaid, popcorn et un classique que tout le monde connaît par cœur."],
+    ["Faites un don","Un jouet, un manteau ou un repas : donnez à une association proche de chez vous."],
+    ["Pain d’épices","Miel, farine de seigle et épices : la maison sentira Noël toute la journée."],
+    ["Guirlande d’orange","Faites sécher des tranches d’orange au four doux et enfilez-les sur une ficelle."],
+    ["Écoutez des chants","Composez une liste de chants de Noël et chantez faux, c’est permis."],
+    ["Emballez les cadeaux","Papier kraft, ficelle et une branche de sapin : joli et sans gâchis."],
+    ["Le marché de Noël","Un vin chaud, une gaufre et quelques idées de cadeaux artisanaux."],
+    ["Appelez un proche","Une vraie conversation vaut tous les messages : prenez des nouvelles au téléphone."],
+    ["Un goûter de bredele","Petits biscuits au beurre à la cannelle, à partager avec les voisins."],
+    ["Une lettre au Père Noël","Même les grands peuvent s’y mettre : trois vœux, dont un pour quelqu’un d’autre."],
+    ["Un bouquet de houx","Cueillez ou achetez quelques branches pour la porte d’entrée."],
+    ["Soirée jeux de société","Cartes, dés ou plateau : une partie en famille, sans écrans."],
+    ["Un dîner aux chandelles","Éteignez les lumières vives et dînez à la lueur des bougies."],
+    ["Préparez la crèche","Sortez les santons et choisissez la place de chacun."],
+    ["Le menu du réveillon","Faites vos courses tôt et rédigez la liste du repas, entrée, plat, fromage, dessert."],
+    ["Un cocon pour les oiseaux","Accrochez une boule de graisse et de graines à une branche du jardin."],
+    ["La veille de Noël","Rangez, respirez, et mettez les chaussons près de la cheminée."],
+    ["C’est Noël !","Ouvrez les cadeaux, savourez la table et profitez simplement des vôtres."]
+  ];
+  var icons=["🕯️","✉️","☕","🎄","🍪","🌟","🎬","🎁","🍯","🍊","🎶","🎀","🍷","📞","🥨","📜","🌿","🎲","🍽️","🐑","🛒","🐦","🧦","🎅"];
+  var now=new Date(),inDec=now.getMonth()===11,today=now.getDate();
+  var grid=document.getElementById("grid"),rev=document.getElementById("reveal");
+  for(var i=0;i<24;i++){(function(n){
+    var b=document.createElement("button");b.className="door";b.type="button";
+    var locked=inDec&&n>today;
+    if(locked)b.className+=" locked";
+    b.setAttribute("aria-label","Case "+n+(locked?", fermée jusqu’au "+n+" décembre":""));
+    b.innerHTML='<span class="face">'+n+'</span><span class="back" aria-hidden="true">'+icons[n-1]+'</span>';
+    b.addEventListener("click",function(){
+      if(locked){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+        rev.innerHTML="<h3>Pas encore !</h3><p>Cette case s’ouvrira le "+n+" décembre.</p>";return;}
+      b.classList.add("open");
+      rev.innerHTML="<h3></h3><p></p>";
+      rev.querySelector("h3").textContent=n+" décembre : "+ideas[n-1][0];
+      rev.querySelector("p").textContent=ideas[n-1][1];
+    });
+    grid.appendChild(b);
+  })(i+1);}
+
+  var el={d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")},msg=document.getElementById("msg");
+  function tick(){
+    var n=new Date(),y=n.getFullYear(),t=new Date(y,11,25,0,0,0);
+    if(n.getMonth()===11&&n.getDate()===25){el.d.textContent=el.h.textContent=el.m.textContent=el.s.textContent="0";msg.textContent="C’est Noël aujourd’hui, joyeux Noël !";return;}
+    if(n>t)t=new Date(y+1,11,25,0,0,0);
+    var diff=Math.floor((t-n)/1000);
+    el.d.textContent=Math.floor(diff/86400);
+    el.h.textContent=Math.floor(diff%86400/3600);
+    el.m.textContent=Math.floor(diff%3600/60);
+    el.s.textContent=diff%60;
+    var days=Math.floor(diff/86400);
+    msg.textContent=days<=1?"C’est pour demain, ou presque !":"Le 25 décembre, c’est dans "+days+" jours.";
+  }
+  tick();setInterval(tick,1000);
+
+  var c=document.getElementById("snow"),x=c.getContext("2d"),flakes=[],W,H;
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  size();window.addEventListener("resize",size);
+  for(var k=0;k<70;k++)flakes.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,v:Math.random()*.5+.25,p:Math.random()*6});
+  function draw(){
+    x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
+    flakes.forEach(function(f){
+      f.y+=f.v/300*(still?0:1);f.p+=.01;if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+      x.beginPath();x.arc((f.x+Math.sin(f.p)*.01)*W,f.y*H,f.r,0,6.283);x.fill();
+    });
+    if(!still)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
